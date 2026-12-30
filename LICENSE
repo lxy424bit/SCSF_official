@@ -1,0 +1,28 @@
+License
+=======
+
+This repository is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+  License text:    https://creativecommons.org/licenses/by/4.0/legalcode
+  Summary:         https://creativecommons.org/licenses/by/4.0/
+
+Attribution
+-----------
+Parts of this code are adapted from:
+
+  Self-Contrastive Forward-Forward Algorithm
+  Xing Chen, Dongshu Liu, Jeremie Laydevant, Julie Grollier
+  Nature Communications 16, 5978 (2025); arXiv:2409.11593
+  Code: https://github.com/neurophysics-cnrsthales/contrastive-forward-forward
+  Archived version (v1.0): Zenodo, DOI 10.5281/zenodo.15526033
+  (the archived code is distributed under CC BY 4.0, as stated in the
+  Zenodo record metadata)
+
+Changes were made relative to the original code:
+  - feature-domain contrastive pairing and single-forward layer design;
+  - revised concatenation/pairing semantics and softplus loss;
+  - revised hyperparameter configuration and checkpoint handling;
+  - additional ablation scripts (input-domain sum, PostNorm), equal-norm
+    (EQNORM) control scripts with calibration JSONs, and a representation
+    collapse probe.

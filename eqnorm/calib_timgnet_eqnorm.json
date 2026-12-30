@@ -1,0 +1,55 @@
+{
+  "dataset": "Tiny-ImageNet",
+  "base_th1": [
+    0,
+    3,
+    5,
+    5,
+    3
+  ],
+  "base_th2": [
+    2,
+    4,
+    8,
+    9,
+    7
+  ],
+  "layers": [
+    {
+      "layer": 0,
+      "rpos": 1.135,
+      "rneg": 0.883,
+      "th1_eq": 0.0,
+      "th2_eq": 2.26
+    },
+    {
+      "layer": 1,
+      "rpos": 0.943,
+      "rneg": 1.052,
+      "th1_eq": 3.18,
+      "th2_eq": 3.8
+    },
+    {
+      "layer": 2,
+      "rpos": 0.764,
+      "rneg": 1.221,
+      "th1_eq": 6.54,
+      "th2_eq": 6.55
+    },
+    {
+      "layer": 3,
+      "rpos": 0.966,
+      "rneg": 1.025,
+      "th1_eq": 5.18,
+      "th2_eq": 8.78
+    },
+    {
+      "layer": 4,
+      "rpos": 1.133,
+      "rneg": 0.873,
+      "th1_eq": 2.65,
+      "th2_eq": 8.02
+    }
+  ],
+  "note": "Read-only calibration on the SCSF base model: rpos = raw/aligned positive goodness, rneg = raw/aligned negative goodness; th_eq = base_th / r."
+}

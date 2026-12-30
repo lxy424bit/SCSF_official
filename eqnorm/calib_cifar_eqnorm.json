@@ -1,0 +1,37 @@
+{
+  "dataset": "CIFAR-10",
+  "base_th1": [
+    1,
+    5,
+    8
+  ],
+  "base_th2": [
+    2,
+    8,
+    10
+  ],
+  "layers": [
+    {
+      "layer": 0,
+      "rpos": 1.2205,
+      "rneg": 0.8077,
+      "th1_eq": 0.82,
+      "th2_eq": 2.48
+    },
+    {
+      "layer": 1,
+      "rpos": 1.0707,
+      "rneg": 0.9332,
+      "th1_eq": 4.67,
+      "th2_eq": 8.57
+    },
+    {
+      "layer": 2,
+      "rpos": 1.2165,
+      "rneg": 0.8096,
+      "th1_eq": 6.59,
+      "th2_eq": 12.32
+    }
+  ],
+  "note": "Read-only calibration on the SCSF base model: rpos = raw/aligned positive goodness, rneg = raw/aligned negative goodness; th_eq = base_th / r."
+}

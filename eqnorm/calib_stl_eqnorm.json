@@ -1,0 +1,46 @@
+{
+  "dataset": "STL-10",
+  "base_th1": [
+    0,
+    4,
+    5,
+    6
+  ],
+  "base_th2": [
+    3,
+    5,
+    7,
+    9
+  ],
+  "layers": [
+    {
+      "layer": 0,
+      "rpos": 1.111,
+      "rneg": 0.899,
+      "th1_eq": 0.0,
+      "th2_eq": 3.34
+    },
+    {
+      "layer": 1,
+      "rpos": 1.163,
+      "rneg": 0.85,
+      "th1_eq": 3.44,
+      "th2_eq": 5.88
+    },
+    {
+      "layer": 2,
+      "rpos": 1.149,
+      "rneg": 0.86,
+      "th1_eq": 4.35,
+      "th2_eq": 8.14
+    },
+    {
+      "layer": 3,
+      "rpos": 1.093,
+      "rneg": 0.907,
+      "th1_eq": 5.49,
+      "th2_eq": 9.92
+    }
+  ],
+  "note": "Read-only calibration on the SCSF base model: rpos = raw/aligned positive goodness, rneg = raw/aligned negative goodness; th_eq = base_th / r."
+}

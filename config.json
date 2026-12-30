@@ -1,0 +1,643 @@
+{
+  "CIFAR": {
+    "layer_configs": [
+      {
+        "num": 1,
+        "padding_mode": "reflect",
+        "pad": 2,
+        "ch_in": 3,
+        "channels": 96,
+        "kernel_size": 5,
+        "padding": 1,
+        "pooltype": "Max",
+        "pool_size": 4,
+        "stride_size": 2,
+        "extra_pool_size": 2,
+        "concat": [
+          1
+        ],
+        "act": "triangle"
+      },
+      {
+        "num": 2,
+        "padding_mode": "reflect",
+        "pad": 1,
+        "ch_in": 96,
+        "channels": 384,
+        "kernel_size": 3,
+        "padding": 1,
+        "pooltype": "Max",
+        "pool_size": 4,
+        "stride_size": 2,
+        "extra_pool_size": 2,
+        "concat": [
+          1,
+          0
+        ],
+        "act": "triangle"
+      },
+      {
+        "num": 3,
+        "padding_mode": "reflect",
+        "pad": 1,
+        "ch_in": 384,
+        "channels": 1536,
+        "kernel_size": 3,
+        "padding": 0,
+        "pooltype": "Avg",
+        "pool_size": 2,
+        "stride_size": 2,
+        "extra_pool_size": 2,
+        "concat": [
+          1,
+          0,
+          1
+        ],
+        "act": "relu"
+      }
+    ],
+    "opt_configs": [
+      {
+        "lr": 0.02,
+        "weight_decay": 0.0001,
+        "gamma": 0.99,
+        "th1": 1,
+        "th2": 2,
+        "lamda": 0.0008,
+        "period": 500,
+        "out_dropout": 0.2,
+        "epochs": 6
+      },
+      {
+        "lr": 0.001,
+        "weight_decay": 0.0003,
+        "gamma": 0.9,
+        "th1": 5,
+        "th2": 8,
+        "lamda": 0.0004,
+        "period": 500,
+        "out_dropout": 0.2,
+        "epochs": 6
+      },
+      {
+        "lr": 0.0004,
+        "weight_decay": 0.0003,
+        "gamma": 0.99,
+        "th1": 8,
+        "th2": 10,
+        "lamda": 0.0016,
+        "period": 500,
+        "out_dropout": 0.2,
+        "epochs": 14
+      }
+    ],
+    "train": {
+      "lr": [
+        0.02,
+        0.001,
+        0.0004
+      ],
+      "gamma": [
+        0.99,
+        0.9,
+        0.99
+      ],
+      "period": [
+        500,
+        500,
+        500
+      ],
+      "weight_decay": [
+        0.0001,
+        0.0003,
+        0.0003
+      ],
+      "lamda": [
+        0.0008,
+        0.0004,
+        0.0016
+      ],
+      "th1": [
+        1,
+        5,
+        8
+      ],
+      "th2": [
+        2,
+        8,
+        10
+      ],
+      "concats": [
+        1,
+        0,
+        1
+      ],
+      "act": [
+        "triangle",
+        "triangle",
+        "relu"
+      ],
+      "alleps": [
+        6,
+        6,
+        14
+      ],
+      "seed_num": 1234,
+      "batchsize": 100,
+      "NL": 3,
+      "freezelayer": 0,
+      "a": 1,
+      "b": 1,
+      "p": 1,
+      "loss": "softplus"
+    },
+    "readout": {
+      "Layer_out": [
+        2,
+        1,
+        0
+      ],
+      "out_dropout": 0.2,
+      "epochs": 45,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "scheduler": "CustomStepLR",
+      "scheduler_nb_epochs": 50,
+      "pre_std": true,
+      "stdnorm_out": true,
+      "sup_batchsize": 64
+    }
+  },
+  "STL_Parallel": {
+    "layer_configs": [
+      {
+        "num": 1,
+        "padding_mode": "reflect",
+        "pad": 2,
+        "ch_in": 3,
+        "channels": 96,
+        "kernel_size": 5,
+        "padding": 1,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 4,
+        "stride_size": 2,
+        "extra_pool_size": 4,
+        "act": "triangle"
+      },
+      {
+        "num": 2,
+        "padding_mode": "reflect",
+        "pad": 1,
+        "ch_in": 96,
+        "channels": 384,
+        "kernel_size": 3,
+        "padding": 1,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 4,
+        "stride_size": 2,
+        "extra_pool_size": 4,
+        "act": "triangle"
+      },
+      {
+        "num": 3,
+        "padding_mode": "reflect",
+        "pad": 1,
+        "ch_in": 384,
+        "channels": 1536,
+        "kernel_size": 3,
+        "padding": 1,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 4,
+        "stride_size": 2,
+        "extra_pool_size": 4,
+        "act": "relu"
+      },
+      {
+        "num": 4,
+        "padding_mode": "reflect",
+        "pad": 1,
+        "ch_in": 1536,
+        "channels": 6144,
+        "kernel_size": 3,
+        "padding": 0,
+        "pooltype": "Max",
+        "extra_pooltype": "Max",
+        "pool_size": 2,
+        "stride_size": 2,
+        "extra_pool_size": 3,
+        "concat": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "act": "triangle"
+      }
+    ],
+    "opt_configs": [
+      {
+        "lr": 0.02,
+        "weight_decay": 0.001,
+        "gamma": 0.9,
+        "th1": 0,
+        "th2": 3,
+        "lamda": 0,
+        "period": 1000,
+        "out_dropout": 0.6,
+        "epochs": 6
+      },
+      {
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "gamma": 0.99,
+        "th1": 4,
+        "th2": 5,
+        "lamda": 0,
+        "period": 1000,
+        "out_dropout": 0.6,
+        "epochs": 8
+      },
+      {
+        "lr": 0.0004,
+        "weight_decay": 0,
+        "gamma": 0.9,
+        "th1": 5,
+        "th2": 7,
+        "lamda": 0,
+        "period": 1000,
+        "out_dropout": 0.6,
+        "epochs": 12
+      },
+      {
+        "lr": 0.0001,
+        "weight_decay": 0.0003,
+        "gamma": 1,
+        "th1": 6,
+        "th2": 9,
+        "lamda": 0,
+        "period": 1000,
+        "out_dropout": 0.6,
+        "epochs": 22
+      }
+    ],
+    "train": {
+      "lr": [
+        0.02,
+        0.001,
+        0.0004,
+        0.0001
+      ],
+      "gamma": [
+        0.9,
+        0.99,
+        0.9,
+        1
+      ],
+      "period": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "weight_decay": [
+        0.001,
+        0.001,
+        0,
+        0.0003
+      ],
+      "lamda": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "th1": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "th2": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "concats": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "act": [
+        "triangle",
+        "triangle",
+        "relu",
+        "triangle"
+      ],
+      "alleps": [
+        6,
+        8,
+        12,
+        22
+      ],
+      "seed_num": 1234,
+      "batchsize": 100,
+      "NL": 4,
+      "freezelayer": 0,
+      "a": 1,
+      "b": 1,
+      "p": 1,
+      "loss": "softplus"
+    },
+    "readout": {
+      "Layer_out": [
+        2,
+        3
+      ],
+      "out_dropout": 0.6,
+      "epochs": 100,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "scheduler": "CustomStepLR",
+      "scheduler_nb_epochs": 100,
+      "pre_std": true,
+      "stdnorm_out": true,
+      "sup_batchsize": 64
+    }
+  },
+  "IMAGENET": {
+    "layer_configs": [
+      {
+        "num": 1,
+        "padding_mode": "constant",
+        "pad": 2,
+        "ch_in": 3,
+        "channels": 64,
+        "kernel_size": 5,
+        "padding": 0,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 2,
+        "stride_size": 2,
+        "extra_pool_size": 4,
+        "act": "triangle"
+      },
+      {
+        "num": 2,
+        "padding_mode": "constant",
+        "pad": 1,
+        "ch_in": 64,
+        "channels": 192,
+        "kernel_size": 3,
+        "padding": 0,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 2,
+        "stride_size": 2,
+        "extra_pool_size": 4,
+        "concat": [
+          1,
+          0
+        ],
+        "act": "triangle"
+      },
+      {
+        "num": 3,
+        "padding_mode": "constant",
+        "pad": 1,
+        "ch_in": 192,
+        "channels": 384,
+        "kernel_size": 3,
+        "padding": 0,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 1,
+        "stride_size": 1,
+        "extra_pool_size": 4,
+        "act": "triangle"
+      },
+      {
+        "num": 4,
+        "padding_mode": "constant",
+        "pad": 1,
+        "ch_in": 384,
+        "channels": 256,
+        "kernel_size": 3,
+        "padding": 0,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 1,
+        "stride_size": 1,
+        "extra_pool_size": 4,
+        "act": "triangle"
+      },
+      {
+        "num": 5,
+        "padding_mode": "constant",
+        "pad": 1,
+        "ch_in": 256,
+        "channels": 256,
+        "kernel_size": 3,
+        "padding": 0,
+        "pooltype": "Max",
+        "extra_pooltype": "Avg",
+        "pool_size": 2,
+        "stride_size": 2,
+        "extra_pool_size": 4,
+        "concat": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "act": "relu"
+      }
+    ],
+    "opt_configs": [
+      {
+        "lr": 0.011,
+        "weight_decay": 0,
+        "gamma": 0.99,
+        "th1": 0,
+        "th2": 2,
+        "lamda": 0,
+        "period": 500,
+        "out_dropout": 0.3,
+        "epochs": 9
+      },
+      {
+        "lr": 0.001,
+        "weight_decay": 0,
+        "gamma": 0.8,
+        "th1": 3,
+        "th2": 4,
+        "lamda": 0,
+        "period": 500,
+        "out_dropout": 0.3,
+        "epochs": 13
+      },
+      {
+        "lr": 0.00175,
+        "weight_decay": 0,
+        "gamma": 1,
+        "th1": 5,
+        "th2": 8,
+        "lamda": 0,
+        "period": 500,
+        "out_dropout": 0.3,
+        "epochs": 16
+      },
+      {
+        "lr": 0.0002,
+        "weight_decay": 0.001,
+        "gamma": 0.99,
+        "th1": 5,
+        "th2": 9,
+        "lamda": 0,
+        "period": 500,
+        "out_dropout": 0.3,
+        "epochs": 19
+      },
+      {
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "gamma": 1,
+        "th1": 3,
+        "th2": 7,
+        "lamda": 0,
+        "period": 500,
+        "out_dropout": 0.3,
+        "epochs": 25
+      }
+    ],
+    "train": {
+      "lr": [
+        0.011,
+        0.001,
+        0.00175,
+        0.0002,
+        0.0003
+      ],
+      "gamma": [
+        0.99,
+        0.8,
+        1,
+        0.99,
+        1
+      ],
+      "period": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "weight_decay": [
+        0,
+        0,
+        0,
+        0.001,
+        0.0001
+      ],
+      "lamda": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "th1": [
+        0,
+        3,
+        5,
+        5,
+        3
+      ],
+      "th2": [
+        2,
+        4,
+        8,
+        9,
+        7
+      ],
+      "concats": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "act": [
+        "triangle",
+        "triangle",
+        "triangle",
+        "triangle",
+        "relu"
+      ],
+      "alleps": [
+        9,
+        13,
+        16,
+        19,
+        25
+      ],
+      "seed_num": 1234,
+      "batchsize": 200,
+      "NL": 5,
+      "freezelayer": 2,
+      "a": 1,
+      "b": 1,
+      "p": 1,
+      "loss": "softplus"
+    },
+    "readout": {
+      "Layer_out": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "out_dropout": 0.3,
+      "epochs": 100,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "scheduler": "CustomStepLR",
+      "scheduler_nb_epochs": 100,
+      "pre_std": true,
+      "stdnorm_out": true,
+      "sup_batchsize": 256
+    },
+    "phases": {
+      "phase_A": {
+        "NL": 2,
+        "freezelayer": 0,
+        "save_model": true,
+        "epochs": 13,
+        "note": "NL=2: l0 and l1 both pairing; run with --NL 2 --freezelayer 0 --seed_num 1234 --save_model --concats 1 1",
+        "concats": [
+          1,
+          1
+        ]
+      },
+      "phase_B": {
+        "NL": 5,
+        "freezelayer": 2,
+        "save_model": true,
+        "epochs": 25,
+        "note": "NL=5: l0 and l4 pairing, l1-l3 plain; run with --NL 5 --freezelayer 2 --seed_num 1234 --save_model --concats 1 0 0 0 1",
+        "concats": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}
